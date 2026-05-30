@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  app:
+    image: ${DOCKER_IMAGE:-laundry-app}:${IMAGE_TAG:-latest}
+    container_name: laundry-app-staging
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      PORT: 3000
+      RUN_SEED: false
+      DB_URL: ${DB_URL:-postgresql://root:your_secure_password_here@postgres:5432/staging_laundry_db}
+      DIRECT_URL: ${DIRECT_URL:-postgresql://root:your_secure_password_here@postgres:5432/staging_laundry_db}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-1h}
+      JWT_ACCESS_EXPIRY: ${JWT_ACCESS_EXPIRY:-1h}
+      JWT_ACCESS_EXPIRY_SECONDS: ${JWT_ACCESS_EXPIRY_SECONDS:-900}
+      JWT_REFRESH_EXPIRY: ${JWT_REFRESH_EXPIRY:-7d}
+      FRONTEND_DOMAIN: ${FRONTEND_DOMAIN}
+      BACKEND_DOMAIN: ${BACKEND_DOMAIN}
+      AWS_ACCESS_KEY_ID: ${AWS_ACCESS_KEY_ID}
+      AWS_SECRET_ACCESS_KEY: ${AWS_SECRET_ACCESS_KEY}
+      AWS_REGION: ${AWS_REGION:-ap-southeast-1}
+      AWS_S3_BUCKET: ${AWS_S3_BUCKET}
+      AWS_S3_BASE_URL: ${AWS_S3_BASE_URL}
+      AWS_S3_PUBLIC_PATH: ${AWS_S3_PUBLIC_PATH:-public}
+      AWS_S3_SIGNED_URL_TTL: ${AWS_S3_SIGNED_URL_TTL:-3600}
+      WHATSAPP_PROVIDER_API_URL: ${WHATSAPP_PROVIDER_API_URL:-https://api.fonnte.com/send}
+      WHATSAPP_PROVIDER_TOKEN: ${WHATSAPP_PROVIDER_TOKEN}
+      GOKILAT_CLIENT_ID: ${GOKILAT_CLIENT_ID}
+      GOKILAT_PASS_KEY: ${GOKILAT_PASS_KEY}
+      GOKILAT_BASE_URL: ${GOKILAT_BASE_URL:-https://integration-kilat-api.gojekapi.com/gokilat/v10}
+      SHIPPING_WEBHOOK_SECRET: ${SHIPPING_WEBHOOK_SECRET}
+      DEFAULT_PAYMENT_GATEWAY: ${DEFAULT_PAYMENT_GATEWAY:-XENDIT}
+      XENDIT_API_KEY: ${XENDIT_API_KEY}
+      XENDIT_CALLBACK_TOKEN: ${XENDIT_CALLBACK_TOKEN}
+      MIDTRANS_SERVER_KEY: ${MIDTRANS_SERVER_KEY}
+      MIDTRANS_CLIENT_KEY: ${MIDTRANS_CLIENT_KEY}
+      MIDTRANS_IS_PRODUCTION: ${MIDTRANS_IS_PRODUCTION:-false}
+      MIDTRANS_IRIS_BASE_URL: ${MIDTRANS_IRIS_BASE_URL:-https://app.sandbox.midtrans.com/iris/api/v1}
+      MIDTRANS_IRIS_API_KEY: ${MIDTRANS_IRIS_API_KEY}
+      MIDTRANS_IRIS_TIMEOUT_MS: ${MIDTRANS_IRIS_TIMEOUT_MS:-5000}
+      MIDTRANS_IRIS_WEBHOOK_SECRET: ${MIDTRANS_IRIS_WEBHOOK_SECRET}
+      PAYOUT_POLLING_INTERVAL_MINUTES: ${PAYOUT_POLLING_INTERVAL_MINUTES:-5}
+      PAYOUT_RECONCILIATION_CRON: ${PAYOUT_RECONCILIATION_CRON:-0 2 * * *}
+      PAYMENT_PROVIDER_CACHE_TTL: ${PAYMENT_PROVIDER_CACHE_TTL:-60}
+      PAYMENT_ACCESS_TOKEN: ${PAYMENT_ACCESS_TOKEN}
+      GTL_CALLBACK_TOKEN: ${GTL_CALLBACK_TOKEN}
+      ENABLE_WEBHOOK_SANDBOX: ${ENABLE_WEBHOOK_SANDBOX:-false}
+      SANDBOX_DEFAULT_CALLBACK_URL: ${SANDBOX_DEFAULT_CALLBACK_URL:-http://localhost:3000/api/webhooks/shipping/gokilat}
+      SANDBOX_DEFAULT_CALLBACK_TOKEN: ${SANDBOX_DEFAULT_CALLBACK_TOKEN}
+      GOKILAT_USE_SANDBOX: ${GOKILAT_USE_SANDBOX:-false}
+      SANDBOX_AUTO_WEBHOOK_CALLBACK_URL: ${SANDBOX_AUTO_WEBHOOK_CALLBACK_URL:-http://localhost:3000/api/webhooks/shipping/gokilat}
+      SANDBOX_GOKILAT_CLIENT_ID: ${SANDBOX_GOKILAT_CLIENT_ID:-partner-engine}
+      SANDBOX_GOKILAT_PASS_KEY: ${SANDBOX_GOKILAT_PASS_KEY:-sandbox_test_key}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+    networks:
+      - laundry-network
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    deploy:
+      resources:
+        limits:
+          cpus: '1'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+
+networks:
+  laundry-network:
+    driver: bridge

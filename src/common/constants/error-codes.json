@@ -1,0 +1,113 @@
+{
+  "AUTH": {
+    "EMAIL_OR_PHONE_ALREADY_EXISTS": { "code": "001001", "message": "Email atau nomor HP sudah terdaftar" },
+    "INVALID_PASSWORD":              { "code": "001002", "message": "Password salah" },
+    "INVALID_CREDENTIALS":           { "code": "001014", "message": "Nomor HP atau password salah" },
+    "ACCOUNT_NOT_FOUND":             { "code": "001003", "message": "Akun tidak ditemukan" },
+    "ACCOUNT_SUSPENDED":             { "code": "001004", "message": "Akun Anda telah ditangguhkan" },
+    "OTP_INVALID":                   { "code": "001005", "message": "Kode OTP tidak valid" },
+    "OTP_EXPIRED":                   { "code": "001006", "message": "Kode OTP telah kedaluwarsa" },
+    "OTP_MAX_ATTEMPT":               { "code": "001007", "message": "Kode OTP telah melebihi batas percobaan" },
+    "OTP_COOLDOWN":                  { "code": "001011", "message": "Harap tunggu 60 detik sebelum meminta OTP baru" },
+    "OTP_MAX_RESEND":                { "code": "001012", "message": "Kamu telah mencapai batas permintaan OTP. Silakan hubungi customer support." },
+    "TOKEN_INVALID":                 { "code": "001008", "message": "Token tidak valid atau telah kedaluwarsa" },
+    "TOKEN_EXPIRED":                 { "code": "001009", "message": "Sesi Anda telah berakhir, silakan login kembali" },
+    "UNAUTHORIZED":                  { "code": "001010", "message": "Anda tidak memiliki akses" },
+    "UNVERIFIED":                    { "code": "001013", "message": "Akun Anda belum diverifikasi" }
+  },
+  "USER": {
+    "NOT_FOUND":             { "code": "002001", "message": "Pengguna tidak ditemukan" },
+    "EMAIL_ALREADY_EXISTS":  { "code": "002002", "message": "Email sudah digunakan" },
+    "PHONE_ALREADY_EXISTS":  { "code": "002003", "message": "Nomor HP sudah digunakan" },
+    "PROFILE_NOT_FOUND":     { "code": "002004", "message": "Profil pengguna tidak ditemukan" }
+  },
+  "MERCHANT": {
+    "NOT_FOUND":        { "code": "003001", "message": "Merchant tidak ditemukan" },
+    "ALREADY_EXISTS":   { "code": "003002", "message": "Anda sudah memiliki merchant terdaftar" },
+    "PENDING_APPROVAL": { "code": "003003", "message": "Merchant Anda sedang dalam proses review" },
+    "REJECTED":         { "code": "003004", "message": "Pendaftaran merchant Anda ditolak" },
+    "SUSPENDED":        { "code": "003005", "message": "Merchant Anda telah ditangguhkan" },
+    "NOT_APPROVED":     { "code": "003006", "message": "Merchant belum disetujui" }
+  },
+  "BRANCH": {
+    "NOT_FOUND":           { "code": "004001", "message": "Cabang tidak ditemukan" },
+    "ALREADY_EXISTS":      { "code": "004002", "message": "Cabang dengan nama tersebut sudah ada" },
+    "INACTIVE":            { "code": "004003", "message": "Cabang tidak aktif" },
+    "CLOSED":              { "code": "004004", "message": "Cabang sedang tutup" },
+    "HAS_ACTIVE_ORDERS":   { "code": "004005", "message": "Cabang masih memiliki pesanan aktif" },
+    "BRANCH_IS_OPEN":      { "code": "004006", "message": "Cabang masih dalam kondisi buka" }
+  },
+  "ORDER": {
+    "NOT_FOUND":      { "code": "005001", "message": "Pesanan tidak ditemukan" },
+    "INVALID_STATUS": { "code": "005002", "message": "Status pesanan tidak valid untuk operasi ini" },
+    "ALREADY_PAID":   { "code": "005003", "message": "Pesanan sudah dibayar" },
+    "CANCELLED":      { "code": "005004", "message": "Pesanan sudah dibatalkan" }
+  },
+  "PAYMENT": {
+    "NOT_FOUND":           { "code": "006001", "message": "Data pembayaran tidak ditemukan" },
+    "FAILED":              { "code": "006002", "message": "Pembayaran gagal diproses" },
+    "EXPIRED":             { "code": "006003", "message": "Waktu pembayaran telah habis" },
+    "INSUFFICIENT_CREDIT": { "code": "006004", "message": "Saldo kredit tidak mencukupi" },
+    "PAYMENT_NOT_COMPLETED": { "code": "006005", "message": "Pembayaran belum selesai" }
+  },
+  "CATALOG": {
+    "CATEGORY_NOT_FOUND":   { "code": "007001", "message": "Kategori tidak ditemukan" },
+    "DURATION_NOT_FOUND":   { "code": "007002", "message": "Durasi tidak ditemukan" },
+    "LOAD_NOT_FOUND":       { "code": "007003", "message": "Data beban tidak ditemukan" },
+    "PRICE_NOT_FOUND":      { "code": "007004", "message": "Harga tidak ditemukan" },
+    "PRICE_ALREADY_EXISTS": { "code": "007005", "message": "Kombinasi harga ini sudah terdaftar" },
+    "CATEGORY_HAS_PRICES":  { "code": "007006", "message": "Kategori ini memiliki harga yang terkait" },
+    "DURATION_HAS_PRICES":  { "code": "007007", "message": "Durasi ini memiliki harga yang terkait" },
+    "LOAD_HAS_PRICES":      { "code": "007008", "message": "Beban ini memiliki harga yang terkait" }
+  },
+  "CREDIT": {
+    "BALANCE_NOT_FOUND":    { "code": "008001", "message": "Saldo kredit tidak ditemukan" },
+    "INSUFFICIENT_BALANCE": { "code": "008002", "message": "Saldo kredit tidak mencukupi" },
+    "TOPUP_FAILED":         { "code": "008003", "message": "Gagal memproses top-up kredit" },
+    "TOPUP_NOT_FOUND":      { "code": "008004", "message": "Data top-up tidak ditemukan" }
+  },
+  "WEBHOOK": {
+    "INVALID_SIGNATURE":     { "code": "010001", "message": "Unauthorized. Invalid signature" },
+    "MISSING_HEADERS":       { "code": "010002", "message": "Missing required headers" },
+    "TIMESTAMP_INVALID":     { "code": "010003", "message": "Invalid or expired timestamp" },
+    "INTERNAL_ERROR":        { "code": "010004", "message": "Internal server error while processing webhook" }
+  },
+  "GENERAL": {
+    "VALIDATION_ERROR":      { "code": "009001", "message": "Input tidak valid" },
+    "INTERNAL_SERVER_ERROR": { "code": "009002", "message": "Terjadi kesalahan pada server" },
+    "NOT_FOUND":             { "code": "009003", "message": "Data tidak ditemukan" },
+    "FORBIDDEN":             { "code": "009004", "message": "Anda tidak memiliki izin untuk melakukan tindakan ini" },
+    "CONFLICT":              { "code": "009005", "message": "Data sudah ada atau terjadi konflik" },
+    "BAD_REQUEST":           { "code": "009006", "message": "Permintaan tidak valid" },
+    "CONFIGURATION_ERROR":   { "code": "009007", "message": "Konfigurasi sistem tidak lengkap" }
+  },
+  "EXTERNAL_API": {
+    "INVALID_RESPONSE":      { "code": "012001", "message": "Response dari API eksternal tidak valid" },
+    "SERVICE_UNAVAILABLE":   { "code": "012002", "message": "Layanan API eksternal sedang tidak tersedia" },
+    "TIMEOUT":               { "code": "012003", "message": "Timeout saat menghubungi API eksternal" },
+    "UNAUTHORIZED":          { "code": "012004", "message": "Tidak memiliki otorisasi akses ke API eksternal" }
+  },
+  "PAYOUT": {
+    "DUPLICATE":            { "code": "010001", "message": "Payout serupa sedang diproses. Mohon tunggu." },
+    "IDEMPOTENCY_REPLAY":   { "code": "010002", "message": "Payout dengan key yang sama sudah diproses" },
+    "IRIS_UNAVAILABLE":     { "code": "010003", "message": "Layanan Midtrans Iris sedang gangguan. Mohon coba beberapa saat lagi." },
+    "BALANCE_LOCK_FAILED":  { "code": "010004", "message": "Saldo sedang diproses oleh transaksi lain." },
+    "INSUFFICIENT_BALANCE": { "code": "010005", "message": "Saldo merchant tidak mencukupi." },
+    "INVALID_ACCOUNT":      { "code": "010006", "message": "Nomor rekening tidak valid atau tidak ditemukan." },
+    "BENEFICIARY_FAILED":   { "code": "010007", "message": "Gagal mendaftarkan penerima ke Midtrans Iris." },
+    "CREATE_FAILED":        { "code": "010008", "message": "Gagal membuat instruksi payout ke Midtrans Iris." },
+    "APPROVE_FAILED":       { "code": "010009", "message": "Gagal menyetujui payout." },
+    "ALREADY_PROCESSED":    { "code": "010010", "message": "Payout sudah diproses, tidak bisa di-cancel/approve ulang." },
+    "NOT_FOUND":            { "code": "010011", "message": "Payout tidak ditemukan." },
+    "UNAUTHORIZED":         { "code": "010012", "message": "Anda tidak memiliki akses untuk melakukan aksi ini." },
+    "CIRCUIT_OPEN":         { "code": "010013", "message": "Sistem payout sedang dalam maintenance karena gangguan gateway." }
+  },
+  "PAYMENT_PROVIDER": {
+    "NOT_FOUND":              { "code": "011001", "message": "Provider tidak ditemukan" },
+    "CODE_ALREADY_EXISTS":    { "code": "011002", "message": "Code provider sudah digunakan" },
+    "INVALID_FEE_PERCENTAGE": { "code": "011003", "message": "Fee percentage tidak valid" },
+    "INVALID_FEE_NOMINAL":    { "code": "011004", "message": "Fee nominal tidak valid" },
+    "MIN_GREATER_THAN_MAX":   { "code": "011005", "message": "Minimum amount tidak boleh lebih besar dari maximum amount" },
+    "PROVIDER_IN_USE":        { "code": "011006", "message": "Provider sedang digunakan transaksi aktif" }
+  }
+}

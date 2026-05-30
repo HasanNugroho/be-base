@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  extensions = [postgis, pg_graphql, pg_stat_statements, pgcrypto, supabase_vault, uuid_ossp(map: "uuid-ossp")]
+}
+model User {
+  id         String    @id @default(uuid())
+  status     String    @default("active")
+  deleted_at DateTime?
+  role_id    String?
+  role       Role?     @relation(fields: [role_id], references: [id])
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  description String?
+  permissions String[]
+  type        String
+  is_system   Boolean  @default(false)
+  is_default  Boolean  @default(false)
+  users       User[]
+}
+
+model MessageTemplate {
+  id        String  @id @default(uuid())
+  type      String
+  channel   String
+  subject   String?
+  content   String
+  variables String[]
+  is_active Boolean @default(true)
+
+  @@unique([type, channel], name: "unique_template_type_channel")
+}
+
+model AppSettings {
+  id                        String  @id @default("GLOBAL")
+  app_name                  String
+  default_branch_radius_km  Float
+  max_branches_per_merchant Int
+  max_staff_per_branch      Int
+  platform_fee_percentage   Float
+  order_auto_cancel_minutes Int
+  default_open_time         String
+  default_close_time        String
+}
+
+model IdempotencyKey {
+  id               String   @id @default(uuid())
+  key              String
+  operation_type   String
+  user_id          String?
+  resource_id      String?
+  request_hash     String?
+  response_payload Json?
+  status           String
+  expires_at       DateTime
+
+  @@unique([key, operation_type], name: "idx_idempotency_key_operation")
+}

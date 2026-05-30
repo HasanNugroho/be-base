@@ -1,0 +1,122 @@
+{
+  "permissions": {
+    "system": [
+      "system:manage"
+    ],
+    "role": [
+      "role:create",
+      "role:read",
+      "role:update",
+      "role:assign",
+      "role:unassign"
+    ],
+    "user": [
+      "user:create",
+      "user:read",
+      "user:update",
+      "user:delete"
+    ],
+    "asset": [
+      "asset:read",
+      "asset:delete",
+      "asset:upload"
+    ],
+    "merchant": [
+      "merchant:create",
+      "merchant:read",
+      "merchant:update",
+      "merchant:approve",
+      "merchant:reject",
+      "merchant:suspend",
+      "merchant:admin:read",
+      "merchant:admin:update"
+    ],
+    "branch": [
+      "branch:create",
+      "branch:read",
+      "branch:update",
+      "branch:delete",
+      "branch:operating-hours:update"
+    ],
+    "template": [
+      "template:read",
+      "template:update"
+    ],
+    "staff": [
+      "staff:create",
+      "staff:read",
+      "staff:update",
+      "staff:delete"
+    ],
+    "order": [
+      "order:create",
+      "order:read",
+      "order:update",
+      "order:admin:read",
+      "order:admin:update"
+    ],
+    "wallet": [
+      "wallet:read",
+      "wallet:topup"
+    ],
+    "voucher": [
+      "voucher:create",
+      "voucher:read",
+      "voucher:update",
+      "voucher:delete"
+    ]
+  },
+  "all": [
+    "system:manage",
+    "role:create",
+    "role:read",
+    "role:update",
+    "role:assign",
+    "role:unassign",
+    "user:create",
+    "user:read",
+    "user:update",
+    "user:delete",
+    "address:create",
+    "address:read",
+    "address:delete",
+    "asset:read",
+    "asset:delete",
+    "asset:upload",
+    "merchant:create",
+    "merchant:read",
+    "merchant:update",
+    "merchant:approve",
+    "merchant:reject",
+    "merchant:suspend",
+    "merchant:admin:read",
+    "merchant:admin:update",
+    "branch:create",
+    "branch:read",
+    "branch:update",
+    "branch:delete",
+    "branch:operating-hours:update",
+    "catalog:create",
+    "catalog:read",
+    "catalog:update",
+    "catalog:delete",
+    "catalog:branch:activate",
+    "template:read",
+    "template:update",
+    "staff:create",
+    "staff:read",
+    "staff:update",
+    "staff:delete",
+    "order:create",
+    "order:read",
+    "order:update",
+    "order:admin:read",
+    "order:admin:update",
+    "wallet:read",
+    "wallet:topup",
+    "voucher:create",
+    "voucher:read",
+    "voucher:update",
+    "voucher:delete"
+  ]
+}
